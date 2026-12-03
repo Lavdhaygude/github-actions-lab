@@ -1,0 +1,35 @@
+
+name: Python Build and Test
+
+# Run workflow whenever code is pushed
+# or a pull request is created
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+
+    # Operating system
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Build/check Python files
+      - name: Build project
+        run: python -m compileall -q .
+
+      # Step 4: Run automated tests
+      - name: Run tests
+        run: python -m unittest -v
